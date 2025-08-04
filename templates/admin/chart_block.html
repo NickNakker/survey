@@ -1,0 +1,32 @@
+<div class="chart-container">
+    <h3>{{ title }}</h3>
+    <canvas id="{{ canvas_id }}" width="600" height="300"></canvas>
+  </div>
+  
+  <script>
+    (function() {
+      const ctx = document.getElementById('{{ canvas_id }}').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: {{ labels|safe }},
+          datasets: [{
+            label: 'Количество ответов',
+            data: {{ values|safe }},
+            backgroundColor: 'rgba(54, 162, 235, 0.7)'
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            title: { display: true, text: '{{ title }}' }
+          },
+          scales: {
+            y: { beginAtZero: true, precision: 0 }
+          }
+        }
+      });
+    })();
+  </script>
+  

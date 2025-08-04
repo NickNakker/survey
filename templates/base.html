@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEC Medical Innovation Market Assessment</title>
+    <style>    
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 20px 30px 40px;
+    line-height: 1.6;
+    background-color: #f9fafb;
+    color: #222;
+}
+
+h1 {
+    color: #1e3a8a;
+    border-bottom: 3px solid #1e3a8a;
+    padding-bottom: 12px;
+    font-weight: 700;
+    font-size: 2.4rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    color: #1e3a8a;
+    margin-top: 40px;
+    border-left: 5px solid #1e3a8a;
+    padding-left: 14px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+}
+
+.form-group {
+    margin-bottom: 28px;
+}
+
+label, .custom-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: inline-block;
+    color: #334155;
+    user-select: none;
+}
+
+/* Стандартные поля */
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #fff;
+    box-sizing: border-box;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #1e293b;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    font-family: inherit;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    border-color: #1e40af;
+    box-shadow: 0 0 8px rgba(30, 64, 175, 0.4);
+    outline: none;
+}
+
+textarea {
+    max-height: 120px;
+    resize: vertical;
+}
+
+/* Чекбоксы и радио — сделаем метки кликабельными без смещения текста */
+input[type="checkbox"],
+input[type="radio"] {
+    margin: 0; /* убираем смещение */
+    cursor: pointer;
+    accent-color: #1e3a8a;
+    width: 20px;
+    height: 20px;
+}
+
+.custom-checkbox-group label,
+.custom-radio-group label {
+    display: block;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #334155;
+    user-select: none;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Текст подсказки под полем */
+.form-text {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-top: 6px;
+    display: block;
+}
+
+/* Ошибки */
+.form-error {
+    color: #dc2626;
+    font-size: 0.95rem;
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+/* Кнопка отправки */
+button[type="submit"] {
+    background-color: #1e3a8a;
+    color: #fff;
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 6px 16px rgba(30, 58, 138, 0.4);
+    user-select: none;
+    width: fit-content;
+}
+
+button[type="submit"]:hover,
+button[type="submit"]:focus {
+    background-color: #152c7d;
+    box-shadow: 0 8px 24px rgba(21, 44, 125, 0.6);
+    outline: none;
+}
+
+.divider {
+    border-top: 1px dashed #cbd5e1;
+    margin: 30px 0;
+}
+
+.language-switcher {
+    text-align: right;
+    margin-bottom: 25px;
+}
+
+.language-switcher a {
+    text-decoration: none;
+    margin-left: 12px;
+    padding: 8px 16px;
+    border: 2px solid #1e3a8a;
+    border-radius: 8px;
+    color: #1e3a8a;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    user-select: none;
+}
+
+.language-switcher a.active,
+.language-switcher a:hover,
+.language-switcher a:focus {
+    background-color: #1e3a8a;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.5);
+    outline: none;
+}
+
+/* Прогресс-бар загрузки страницы */
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1e3a8a, #3a66c9);
+  width: 0;
+  z-index: 9999;
+  transition: width 0.25s ease-out;
+}
+
+/* Кастомный скролл для Webkit */
+body::-webkit-scrollbar {
+    width: 10px;
+    background-color: transparent;
+}
+
+body::-webkit-scrollbar-track {
+    background: #f0f2f5;
+    border-radius: 8px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background-color: #1e3a8a;
+    border-radius: 8px;
+    border: 2px solid #f0f2f5;
+    transition: background-color 0.3s ease;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background-color: #152c7d;
+}
+
+/* Кастомный скролл для Firefox */
+body {
+    scrollbar-width: thin;
+    scrollbar-color: #1e3a8a #f0f2f5;
+}
+
+
+
+/* Добавляем стили для cookie-уведомления */
+        .cookie-notice {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #f5f5f5;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #ddd;
+            z-index: 999;
+        }
+        
+        .cookie-notice a {
+            color: #1e3a8a;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        
+        .cookie-notice button {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            margin-left: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        /* Стили для модального окна */
+        .cookie-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cookie-modal-content {
+            background: white;
+            padding: 30px;
+            max-width: 600px;
+            border-radius: 8px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .cookie-modal-close {
+            float: right;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div id="progress-bar"></div>
+    {% block content %}{% endblock content %}
+
+    
+
+    <script>
+        // Обработчики для cookie-уведомления
+        document.getElementById('cookie-more-link').addEventListener('click', function() {
+            document.getElementById('cookie-modal').style.display = 'flex';
+        });
+        
+        document.getElementById('cookie-modal-close').addEventListener('click', function() {
+            document.getElementById('cookie-modal').style.display = 'none';
+        });
+        
+        document.getElementById('cookie-accept-btn').addEventListener('click', function() {
+            document.querySelector('.cookie-notice').style.display = 'none';
+        });
+        
+        // Закрытие модального окна при клике вне его
+        window.addEventListener('click', function(event) {
+            if (event.target === document.getElementById('cookie-modal')) {
+                document.getElementById('cookie-modal').style.display = 'none';
+            }
+        });
+
+        // Ваш существующий скрипт прогресс-бара
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('progress-bar').style.width = scrollPercent + '%';
+        });
+    </script>
+</body>
+</html>

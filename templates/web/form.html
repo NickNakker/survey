@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card mb-4">
+        <div class="card-body">
+            <h1 class="card-title">APEC Market Accessibility Assessment Survey</h1>
+            <p class="card-subtitle text-muted mb-3">Objective: To explore barriers and opportunities for innovation in the region</p>
+            
+            <div class="language-switcher mb-3">
+                <a href="{% url 'survey_ru' %}" class="btn btn-sm btn-outline-primary {% if request.LANGUAGE_CODE == 'ru' %}active{% endif %}">Русский</a>
+                <a href="{% url 'survey' %}" class="btn btn-sm btn-outline-primary {% if request.LANGUAGE_CODE == 'en' %}active{% endif %}">English</a>
+            </div>
+        </div>
+    </div>
+
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            <strong>Please correct the following errors:</strong>
+            <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ field.label }}: {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            {% if "other" not in field.label and "Specify reservations" not in field.label %}
+                <h2><label for="{{ field.id_for_label }}" class="custom-label">{{ field.label }}</label></h2>
+            {% else %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {% endif %}
+
+            {% if field.field.widget.input_type in "checkbox radio" %}
+                <div class="custom-{{ field.field.widget.input_type }}-group">
+                    {% for subwidget in field %}
+                    <label>
+                        {{ subwidget.tag }}
+                        {{ subwidget.choice_label }}
+                    </label>
+                    {% endfor %}
+                </div>
+            {% else %}
+                {{ field }}
+            {% endif %}
+            
+            {% if field.help_text %}
+                <small class="form-text text-muted">{{ field.help_text }}</small>
+            {% endif %}
+
+            {% for error in field.errors %}
+                <div class="form-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        
+        <button type="submit" class="btn btn-primary">Submit Responses</button>
+    </form>
+</div>
+
+<div class="cookie-notice">
+        We use necessary cookies for the website to function. <a id="cookie-more-link">Learn more</a>
+        <button id="cookie-accept-btn">Got it</button>
+    </div>
+
+    <!-- Cookie Modal -->
+    <div class="cookie-modal" id="cookie-modal">
+        <div class="cookie-modal-content">
+            <span class="cookie-modal-close" id="cookie-modal-close">&times;</span>
+            <h3>Use of Cookies</h3>
+            <p>Our website uses only technical cookies necessary for its operation and security:</p>
+            <ul>
+                <li><strong>CSRF token (csrftoken)</strong> - protects against cross-site request forgery attacks</li>
+                <li><strong>Storage duration:</strong> Session / no more than 1 year</li>
+                <li><strong>Data:</strong> Random string (does not contain personal information)</li>
+            </ul>
+            
+            <h4>Regulatory Compliance</h4>
+            <p>These cookies do not require your consent according to:</p>
+            <ul>
+                <li><strong>GDPR</strong> (Article 5(3) of ePrivacy Directive), as they are strictly necessary for website operation</li>
+                <li><strong>Code of Administrative Offenses of the Russian Federation</strong> (Article 13.11), as they do not process personal data</li>
+                <li><strong>Federal Law No. 152-FZ</strong> (Clause 2, Article 6), as they are used only for security purposes</li>
+            </ul>
+            
+            <p>You can disable cookies in your browser settings, but this may cause the website to function incorrectly.</p>
+        </div>
+    </div>
+
+    <script>
+
+        // Your existing progress bar script
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('progress-bar').style.width = scrollPercent + '%';
+        });
+    </script>
+
+{% endblock %}

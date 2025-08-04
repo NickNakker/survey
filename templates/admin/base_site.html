@@ -1,0 +1,24 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+  .chart-container {
+    max-width: 800px;
+    margin-bottom: 60px;
+  }
+</style>
+
+{% for chart in charts %}
+  {% include "admin/chart_block.html" with
+      title=chart.title
+      canvas_id=chart.canvas_id
+      labels=chart.labels
+      values=chart.values
+  %}
+{% endfor %}
+{% endblock %}

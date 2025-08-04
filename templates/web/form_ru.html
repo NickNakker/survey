@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card mb-4">
+        <div class="card-body">
+            <h1 class="card-title">Опросник для оценки доступности рынка АТЭС</h1>
+            <p class="card-subtitle text-muted mb-3">Цель опроса: изучить барьеры и возможности для инноваций в регионе</p>
+            
+            <div class="language-switcher mb-3">
+                <a href="{% url 'survey_ru' %}" class="btn btn-sm btn-outline-primary {% if request.LANGUAGE_CODE == 'ru' %}active{% endif %}">Русский</a>
+                <a href="{% url 'survey' %}" class="btn btn-sm btn-outline-primary {% if request.LANGUAGE_CODE == 'en' %}active{% endif %}">English</a>
+            </div>
+        </div>
+    </div>
+
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            <strong>Пожалуйста, исправьте следующие ошибки:</strong>
+            <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ field.label }}: {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <h2><label for="{{ field.id_for_label }}" class="custom-label">{{ field.label }}</label></h2>
+
+            {% if field.field.widget.input_type in "checkbox radio" %}
+                <div class="custom-{{ field.field.widget.input_type }}-group">
+                    {% for subwidget in field %}
+                    <label>
+                        {{ subwidget.tag }}
+                        {{ subwidget.choice_label }}
+                    </label>
+                    {% endfor %}
+                </div>
+            {% else %}
+                {{ field }}
+            {% endif %}
+            
+            {% if field.help_text %}
+                <small class="form-text text-muted">{{ field.help_text }}</small>
+            {% endif %}
+
+            {% for error in field.errors %}
+                <div class="form-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        <button type="submit">Отправить ответы</button>
+    </form>
+</div>
+
+<!-- Cookie Notice -->
+    <div class="cookie-notice">
+        Мы используем необходимые cookies для работы сайта. <a id="cookie-more-link">Подробнее</a>
+        <button id="cookie-accept-btn">Понятно</button>
+    </div>
+
+    <!-- Cookie Modal -->
+ <div class="cookie-modal" id="cookie-modal">
+        <div class="cookie-modal-content">
+            <span class="cookie-modal-close" id="cookie-modal-close">&times;</span>
+            <h3>Использование cookies</h3>
+            <p>Наш сайт использует только технические cookies, необходимые для его функционирования и безопасности:</p>
+            <ul>
+                <li><strong>CSRF-токен (csrftoken)</strong> - защищает от атак подделки межсайтовых запросов</li>
+                <li><strong>Срок хранения:</strong> Сессия / не более 1 года</li>
+                <li><strong>Данные:</strong> Случайная строка (не содержит персональной информации)</li>
+            </ul>
+            
+            <h4>Соответствие законодательству</h4>
+            <p>Эти cookies не требуют вашего согласия в соответствии с:</p>
+            <ul>
+                <li><strong>GDPR</strong> (ст. 5(3) Директивы ePrivacy), так как они строго необходимы для работы сайта</li>
+                <li><strong>КоАП РФ</strong> (ст. 13.11), так как не обрабатывают персональные данные</li>
+                <li><strong>ФЗ №152-ФЗ</strong> (п. 2 ст. 6), так как используются только для обеспечения безопасности</li>
+            </ul>
+            
+            <p>Вы можете отключить cookies в настройках браузера, но это приведёт к некорректной работе сайта.</p>
+        </div>
+    </div>
+{% endblock %}

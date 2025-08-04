@@ -1,0 +1,88 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+  <h1>{{ title }}</h1>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    .chart-container {
+      max-width: 800px;
+      margin-bottom: 60px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 40px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+    th {
+      background-color: #f4f4f4;
+    }
+  </style>
+
+  {# Диаграммы #}
+  {% for chart in charts %}
+    <div class="chart-container">
+      <h3>{{ chart.title }}</h3>
+      <canvas id="{{ chart.canvas_id }}" width="600" height="300"></canvas>
+    </div>
+  {% endfor %}
+
+  <script>
+    {% for chart in charts %}
+    (function() {
+      const ctx = document.getElementById('{{ chart.canvas_id }}').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: {{ chart.labels|safe }},
+          datasets: [{
+            label: 'Количество ответов',
+            data: {{ chart.values|safe }},
+            backgroundColor: 'rgba(54, 162, 235, 0.7)'
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            title: { display: true, text: '{{ chart.title }}' }
+          },
+          scales: {
+            y: { beginAtZero: true, precision: 0 }
+          }
+        }
+      });
+    })();
+    {% endfor %}
+  </script>
+
+  {# Таблицы с текстовыми ответами #}
+  {% for block in text_data %}
+    <h2>{{ block.title }}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Ответ</th>
+          <th>Количество</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for answer, count in block.counts %}
+          <tr>
+            <td>{{ answer }}</td>
+            <td>{{ count }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="2">Нет данных</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endfor %}
+
+{% endblock %}
